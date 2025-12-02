@@ -1,25 +1,71 @@
-**En este apartado estarán las instrucciones para poder utilizar el proyecto:
+#Inicio del Programa
+
+Una vez ejecutado el proyecto (es necesario tener instalada la extensión de MonoGame), aparecerá la ventana principal, la cual muestra un mapa mundial interactivo.
+
+En la esquina superior izquierda se encuentra un ícono de Información (ℹ️).
+Al hacer clic en él aparecerán las instrucciones básicas de uso, que son:
+
+Controles principales
+
+-“;” → Mostrar u ocultar el árbol genealógico
+
+-“F1” → Seleccionar una ubicación en el mapa usando el mouse
+
+-“/” → Ocultar o mostrar el formulario
+
+-ESC → Salir del programa
+
+-Mouse → Clic sobre una persona en el mapa para ver sus distancias y estadísticas
 
 <img width="1410" height="740" alt="image" src="https://github.com/user-attachments/assets/3a34fc12-2c16-48fb-bb88-1e19bbdda846" />
 
-Una vez se ejecuta el proyecto (debe tener instalada la extensión de monogame) le saldrá la ventana principal con un mapa, una vez ahí, al darle click al icono "Información" de arriba a la izquierda, le saldrán unas breves instrucciones para poder usar el proyecto los cuales serían:
--"," y ";" para mostrar u ocultar el arbol genealógico
--F1 para seleccionar una ubicación en el mapa con el mouse
--/ para ocultar el formulario
--ESC para salir del proyecto
--Con el mouse se puede dar click encima de las personas en el mapa para ver distancias y estadisticas
 
-**Formulario
 
 <img width="1403" height="731" alt="image" src="https://github.com/user-attachments/assets/ec84d55d-bba1-4bbe-b7de-b1a2f498283b" />
 
-Una vez abierto el formulario, se pueden ingresar todos los datos necesarios, mediante los apartados, se utiliza la tecla TAB para cambiar de casilla, una vez se llena la información, se presiona ENTER (puede cambiar de avatar en el apartado de abajo que dice "Elegir Avatar"
-RESTRICCIONES
-Fecha de nacimento se debe ingresar en orden "M/D/Y" y no se acepta poner 01, 02, etc, solo se debe poner 1, 2, etc.
+#Formulario de Registro de Personas
 
-Una vez se presiona ENTER, aparecerá la persona ingresada en el espacio a la derecha del formulario, para agregar familiares, debe ingresar su relación en los apartados "Madre", "Padre", "Pareja"
-RESTRICCIONES
-Se debe ingresar los padres antes que los hijos, sino no se genera la conexión
+Al abrir el formulario, se pueden ingresar todos los datos necesarios para añadir un nuevo miembro al árbol genealógico.
+La navegación entre campos se realiza con la tecla TAB.
+
+Pasos para agregar una persona
+
+Completar los campos requeridos:
+
+Nombre
+
+Cédula
+
+Fecha de nacimiento
+
+Coordenadas (latitud y longitud)
+
+Foto / Avatar
+
+En la parte inferior del formulario puede elegir el Avatar para el mapa.
+
+Una vez completada toda la información, presione ENTER para registrar la persona.
+
+Restricciones importantes
+
+La fecha de nacimiento debe ingresarse en formato “M/D/Y”
+(sin ceros al inicio: 1, 2, 3… en lugar de 01, 02, 03…).
+
+Para crear las relaciones familiares correctamente, los padres deben registrarse antes que los hijos, de lo contrario, las conexiones no podrán generarse.
+
+Cuando presione ENTER, la persona agregada aparecerá en el panel derecho del formulario.
+
+Agregar familiares
+
+En el formulario existen campos para indicar:
+
+Madre
+
+Padre
+
+Pareja
+
+Si alguno de ellos existe ya en el sistema, se creará automáticamente la conexión en el árbol genealógico.
 
 <img width="1407" height="737" alt="image" src="https://github.com/user-attachments/assets/7e032194-5ecb-4a77-96e7-2bb8cb753a28" />
 <img width="1408" height="739" alt="image" src="https://github.com/user-attachments/assets/d3912f66-3703-4ff1-aadc-cd6f9e4f5096" />
