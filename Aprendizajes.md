@@ -1,0 +1,17 @@
+**Aprendizajes academicos de este proyecto**
+
+Este proyecto representó un enorme desarrollo en nuestra formación como ingenieros en Computadores. Aprendimos a diseñar grafos y arboles desde cero, integrando múltiples estructuras de datos y paradigmas de programación. La implementación simultánea de un árbol genealógico y un grafo de residencias nos enseñó a manejar relaciones jerárquicas en un mismo sistema, desafiándonos a pensar en múltiples niveles de abstracción.
+
+Más allá de implementar listas de adyacencia, comprendimos la teoría matemática detrás de los algoritmos de grafos, especialmente al calcular distancias geográficas reales. Esta aplicación práctica de conceptos teóricos de geometría esférica transformó nuestra comprensión de cómo se modela el mundo real en sistemas computacionales.
+
+Aprendimos que una buena arquitectura no es un lujo, sino una necesidad. Al dividir el proyecto en capas claramente definidas (modelos, servicios, interfaz y persistencia) descubrimos cómo el principio de responsabilidad única facilita el trabajo colaborativo. Cada uno podía enfocarse en su módulo específico mientras confiábamos en interfaces bien definidas para la integración final. Esta experiencia nos preparó para entornos de desarrollo reales donde la modularidad es esencial para equipos grandes.
+
+La implementación del sistema de persistencia nos enseñó lecciones valiosas sobre gestión de estado de aplicaciones. No solo se trataba de guardar datos en JSON, sino de diseñar un sistema que pudiera reconstruir relaciones complejas (padres, hijos, parejas) tras reiniciar la aplicación. Este desafío nos obligó a pensar en como podiamos mantener la coherencia del árbol genealógico. 
+
+Implementamos un sistema de validaciones que nos fue muy útil para entender ciertas validaciones que un sistema tiene que verificar para funcionar de buena manera, Desde validar que una persona no pudiera ser su propio ancestro hasta verificar que las coordenadas geográficas estuvieran dentro de rangos válidos, aprendimos que un buen software anticipa errores. Estas validaciones no solo previenen datos incorrectos, sino que educan al usuario sobre las reglas del dominio del problema.
+
+El uso de Conventional Commits nos hizo tener un mejor control de versiones. Dejamos de ver Git como un simple sistema de backup para adoptarlo como una herramienta de comunicación profesional. Cada commit se convirtió en un mensaje claro sobre los cambios realizados, facilitando la colaboración y creando un historial valioso para cada vez que trabajabamos en algo saber como ibamos avanzando en general con todo. 
+
+Más allá de los conocimientos que adquirimos, este proyecto nos mejoró como equipo de desarrollo. Aprendimos que la persevrancia y el trabajo en equipo y que la retroalimentación constructiva acelera el aprendizaje, y que los mayores desafíos técnicos a menudo se resuelven mediante colaboración en grupo.
+
+Hoy terminamos este proyecto no solo con un sistema funcional, sino con herramientas mentales y metodologías que aplicaremos en toda nuestra carrera. Comprendemos ahora que Ingeneria en Computadores es tanto sobre personas y procesos como sobre código y algoritmos. Esta experiencia integradora nos da confianza para enfrentar los complejos sistemas del mundo real, sabiendo que tenemos tanto el conocimiento técnico como la capacidad colaborativa para construir soluciones a los problemas que enfrentemos en los siguuientes cursos y en nuestra vida profesional.
