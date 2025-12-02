@@ -1,4 +1,4 @@
-#Inicio del Programa
+Inicio del Programa
 
 Una vez ejecutado el proyecto (es necesario tener instalada la extensión de MonoGame), aparecerá la ventana principal, la cual muestra un mapa mundial interactivo.
 
@@ -19,11 +19,7 @@ Controles principales
 
 <img width="1410" height="740" alt="image" src="https://github.com/user-attachments/assets/3a34fc12-2c16-48fb-bb88-1e19bbdda846" />
 
-
-
-<img width="1403" height="731" alt="image" src="https://github.com/user-attachments/assets/ec84d55d-bba1-4bbe-b7de-b1a2f498283b" />
-
-#Formulario de Registro de Personas
+Formulario de Registro de Personas
 
 Al abrir el formulario, se pueden ingresar todos los datos necesarios para añadir un nuevo miembro al árbol genealógico.
 La navegación entre campos se realiza con la tecla TAB.
@@ -66,6 +62,9 @@ Padre
 Pareja
 
 Si alguno de ellos existe ya en el sistema, se creará automáticamente la conexión en el árbol genealógico.
+
+<img width="1403" height="731" alt="image" src="https://github.com/user-attachments/assets/ec84d55d-bba1-4bbe-b7de-b1a2f498283b" />
+
 
 <img width="1407" height="737" alt="image" src="https://github.com/user-attachments/assets/7e032194-5ecb-4a77-96e7-2bb8cb753a28" />
 <img width="1408" height="739" alt="image" src="https://github.com/user-attachments/assets/d3912f66-3703-4ff1-aadc-cd6f9e4f5096" />
