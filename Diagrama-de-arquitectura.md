@@ -1,157 +1,237 @@
 
-<img width="1737" height="479" alt="Diagrama de arquitectura" src="https://github.com/user-attachments/assets/11319e7c-8b42-4bd1-bccd-b6fe110b4f79" />
+<img width="1737" height="479" alt="Diagrama de arquitectura" src="https://github.com/user-attachments/assets/6f18308b-f9c6-442f-bd65-a1d1c6d30ba0" />
 
 
 Arquitectura del Sistema
 
-La arquitectura del sistema está estructurada en capas claramente definidas, con responsabilidades separadas para facilitar la mantenibilidad, escalabilidad y comprensión del proyecto. El sistema combina renderización en tiempo real mediante MonoGame, gestión de datos genealógicos, representación geográfica y persistencia en disco.
+La arquitectura del sistema está organizada en capas claramente definidas para garantizar mantenibilidad, legibilidad y escalabilidad. El proyecto integra lógica genealógica, representación geográfica y una interfaz gráfica desarrollada con MonoGame.
 
 1. Capa de Presentación (UI / MonoGame)
 
-Esta capa gestiona toda la interacción visual y de entrada del usuario. Está construida sobre MonoGame, utilizando un loop de juego tradicional (Update / Draw).
+Esta capa administra toda la interacción con el usuario y la representación visual del sistema. Se basa en MonoGame y utiliza el ciclo de juego (Update / Draw) para manejar eventos y renderizar gráficos.
 
-Componentes principales
+1.1 Componentes Principales
 Game1
 
-Punto de entrada y controlador central del sistema.
+Punto de entrada de la aplicación.
 
-Administra los modos de interacción:
+Controla el flujo completo del sistema.
 
-Vista del mapa mundial.
+Gestiona los modos de operación:
 
-Vista del árbol genealógico.
+Vista de Mapa Mundial
 
-Selección de ubicación geográfica.
+Vista del Árbol Genealógico
 
-Formulario de registro de personas.
+Selección de Ubicación (F1)
 
-Procesa eventos del mouse y teclado.
+Formulario de Nueva Persona (F2)
 
 Renderiza:
 
-El mapa base.
+Mapa base.
 
-Avatares en sus respectivas coordenadas.
+Avatares sobre coordenadas validadas.
 
 Líneas de distancia entre personas.
 
-Panel de información (“i”).
+Árbol genealógico con posiciones jerárquicas.
 
-Árbol genealógico jerárquico.
+Panel de información emergente.
 
-Coordina la integración entre UI, grafo de residencias y árbol genealógico.
+Detecta y procesa:
+
+Clics del mouse.
+
+Entradas del teclado.
+
+Orquesta la integración entre UI, árbol genealógico y grafo de residencias.
 
 FormAgregarPersona
 
-Interfaz superpuesta para registrar nuevas personas.
+Ventana superpuesta utilizada para capturar información de nuevas personas.
 
-Implementa captura manual de texto (sin componentes UI tradicionales).
+Implementación de entrada de texto sin controles UI tradicionales.
 
-Permite seleccionar avatar, validar campos y crear una instancia de Persona.
+Permite seleccionar avatar e ingresar:
 
-Expone el callback OnGuardar para comunicar la creación hacia las capas inferiores.
+Nombre
+
+Cédula
+
+Fechas
+
+Ubicación geográfica
+
+Datos familiares
+
+Expone:
+
+OnGuardar(Persona p)
+
+OnCancelar()
 
 AvatarSelector
 
-Ventana modal de selección de avatar.
+Ventana modal para seleccionar avatar.
 
-Muestra los 9 avatares disponibles y retorna la elección mediante OnAvatarSelected.
+Muestra 9 avatares disponibles.
+
+Retorna la selección mediante:
+
+OnAvatarSelected(string nombreAvatar)
 
 UIManager
 
-Encargado de manejar elementos de UI adicionales y proveer un punto de expansión futura.
+Punto central para futuros componentes de UI.
+
+Coordina overlays y estilos gráficos adicionales.
 
 2. Capa de Servicios (Lógica Central)
 
-Actúa como intermediario entre la capa de presentación y las estructuras de dominio. En esta capa se concentran las reglas del negocio, la persistencia y la validación del árbol genealógico.
+Esta capa coordina las operaciones críticas del sistema. Actúa como un intermediario entre el modelo de datos y la UI.
 
 ArbolGenealogicoService
 
-Encapsula la lógica del árbol genealógico.
+Centraliza y abstrae toda la lógica del árbol genealógico.
 
-Gestiona:
+Responsabilidades:
 
-Registro de personas con validaciones estrictas.
+Registrar personas con verificaciones estrictas.
 
-Búsquedas por cédula.
+Validar coherencia del árbol familiar:
 
-Obtención de ancestros, descendientes y hermanos.
+Cédulas únicas.
 
-Establecimiento de relaciones de pareja.
+Fechas válidas.
 
-Validación de consistencia del árbol.
+Ausencia de ciclos familiares.
 
-Implementa persistencia en JSON mediante:
+Restricciones de relaciones.
 
-Serialización de personas y sus relaciones.
+Consultas:
 
-Reconstrucción completa del árbol al iniciar la aplicación.
+Ancestros
 
-Provee métricas de integridad y soporte para pruebas.
+Descendientes
+
+Hermanos
+
+Búsqueda por cédula
+
+Gestión de relaciones de pareja.
+
+Integración con la UI para actualización del árbol.
+
+Persistencia:
+
+Guarda y carga datos desde arbol_familia.json.
+
+Serializa personas y relaciones genealógicas.
+
+Reconstruye el árbol completo al iniciar el juego.
 
 3. Capa de Dominio (Modelo y Estructuras de Datos)
 
-Contiene las entidades fundamentales del sistema y sus reglas internas. Esta capa no depende de MonoGame, excepto por atributos visuales que utiliza la UI.
+Contiene las entidades y estructuras fundamentales del sistema. Incluye reglas de negocio puras, independientes de la interfaz gráfica.
 
-Persona
+3.1 Persona
 
-Modelo principal con:
+Modelo principal del sistema.
 
-Información personal (nombre, cédula, nacimiento, defunción).
+Contiene:
 
-Información geográfica (latitud/longitud).
+Datos personales
 
-Información visual (avatar, posición en el árbol).
+Nombre
 
-Relaciones familiares:
+Cédula
 
-Padre, Madre, Pareja, Hijos.
+Fecha de nacimiento / defunción
 
-Propiedades derivadas:
+Datos geográficos
+
+Latitud / Longitud
+
+Datos visuales
+
+Avatar (Texture2D)
+
+Posición en el mapa o en el árbol
+
+Relaciones familiares
+
+Padre
+
+Madre
+
+Pareja
+
+Hijos
+
+Propiedades derivadas
 
 Edad
 
-EstaVivo
+Estado de vida (vivo/fallecido)
 
-Métodos de lógica genealógica:
+Funcionalidad:
 
-Validación de datos.
+Validación interna de datos.
 
-Determinación de ascendencia y descendencia.
+Gestión de relaciones familiares.
 
-Mantenimiento de coherencia en relaciones de parentesco.
+Determinación de ascendencia/descendencia.
 
-Familia
+Prevención de incoherencias lógicas.
 
-Estructura de apoyo que mantiene la integridad del árbol:
+3.2 Familia
 
-Diccionario de personas por cédula.
+Administra la integridad general del árbol genealógico.
 
-Reglas de coherencia:
+Responsabilidades:
 
-Padres mayores que los hijos.
+Mantiene un diccionario de personas indexado por cédula.
 
-No permitir ciclos familiares.
+Controla la consistencia del árbol.
 
-Restricciones de pareja según ascendencia.
+Verifica:
 
-Métodos principales:
+Edad de los padres respecto a los hijos.
+
+Ausencia de lazos cíclicos.
+
+Reglas de parentesco.
+
+Implementa:
 
 Agregar persona.
 
-Consultar ancestros, descendientes y hermanos.
+Obtener ancestros.
 
-Validar consistencia general.
+Obtener descendientes.
 
-GrafoResidencias
+Obtener hermanos.
 
-Estructura complementaria que gestiona la información geográfica:
+Validar estructura general.
 
-Diccionario de adyacencias entre personas.
+3.3 GrafoResidencias
 
-Utiliza la fórmula de Haversine para distancias reales.
+Representa la estructura geográfica de residencias entre personas.
 
-Funciones de análisis:
+Funcionalidad:
+
+Modela un grafo donde cada nodo es una persona.
+
+Gestiona adyacencias y distancias geográficas.
+
+Implementa:
+
+Conexión entre personas.
+
+Distancia usando fórmula de Haversine.
+
+Estadísticas:
 
 Par más cercano.
 
@@ -159,46 +239,41 @@ Par más lejano.
 
 Distancia promedio.
 
-Distancias relativas desde un nodo.
+Distancias desde un nodo.
 
-Algoritmo propio para Asignación de posiciones jerárquicas, usado para dibujar el árbol.
+Calcula posiciones para dibujar el árbol genealógico mediante:
+
+AsignarPosicionesJerarquicas()
 
 4. Capa de Utilidades y Cálculos Auxiliares
 
-Conjunto de funciones transversales utilizadas por varias capas del sistema.
+Contiene funciones complementarias utilizadas desde varias capas.
 
 Incluye:
+4.1 Cálculo de Distancias Geográficas
 
-Cálculo de distancias geográficas
+Implementación de Haversine.
 
-Implementado en GrafoResidencias.CalcularDistancia.
+Determina distancia exacta entre coordenadas (en km).
 
-Basado en la fórmula de Haversine para distancias entre coordenadas.
+4.2 Conversión de Coordenadas
 
-Conversión de coordenadas a espacio 2D
+Función ConvertirCoordenadas(lat, lon) en Game1.
 
-Función ConvertirCoordenadas en Game1.
+Traduce latitud y longitud a una posición dentro del mapa 1280×720.
 
-Transformación lat/lon → posición en mapa 1280×720.
+4.3 Funciones de Renderizado
 
-Dibujo avanzado
+DrawSmoothLine() — líneas suavizadas.
 
-DrawSmoothLine: líneas suavizadas para visualizar conexiones.
+DrawNameTag() — etiquetas de nombre en nodos del árbol.
 
-DrawNameTag: etiqueta de nombres en nodos del árbol genealógico.
+4.4 Cálculo de Jerarquías
 
-Cálculo jerárquico
+AsignarPosicionesJerarquicas():
 
-AsignarPosicionesJerarquicas determina niveles y columnas para el árbol visual.
+Determina niveles y columnas.
 
-Resumen General
+Evita colisiones.
 
-El sistema combina tres pilares principales:
-
-Visualización interactiva mediante MonoGame.
-
-Modelo genealógico robusto con validaciones estrictas y persistencia en JSON.
-
-Análisis geográfico mediante un grafo para cálculos de distancia y distribución visual.
-
-El diseño en capas permite una separación clara entre la UI, la lógica de negocio, las estructuras de datos y las utilidades, garantizando orden y extensibilidad para futuras mejoras.
+Mantiene coherencia visual del árbol.
